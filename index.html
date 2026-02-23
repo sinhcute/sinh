@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hội Sinh Viên FPT Vượt Trội</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+      
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #020204;
+        color: #fafafa;
+        overflow-x: hidden;
+      }
+
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: 
+          radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.15) 0px, transparent 50%),
+          radial-gradient(at 100% 100%, rgba(244, 63, 94, 0.1) 0px, transparent 50%),
+          radial-gradient(at 50% 50%, rgba(249, 115, 22, 0.05) 0px, transparent 50%);
+      }
+
+      .glass-card {
+        background: rgba(18, 18, 26, 0.7);
+        backdrop-filter: blur(32px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+      }
+
+      .flame-glow {
+        position: relative;
+        overflow: hidden;
+      }
+      .flame-glow::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.4) 0%, transparent 70%);
+        filter: blur(10px);
+        animation: flame-flicker 1.5s infinite alternate;
+      }
+
+      @keyframes flame-flicker {
+        0% { transform: scale(1); opacity: 0.4; }
+        100% { transform: scale(1.1); opacity: 0.8; }
+      }
+
+      .fire-text {
+        background: linear-gradient(to bottom, #fff 20%, #f97316 50%, #ea580c 80%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.8));
+        font-weight: 900;
+      }
+
+      .cert-hologram {
+        background: linear-gradient(135deg, 
+          rgba(255,255,255,0.05) 0%, 
+          rgba(249, 115, 22, 0.2) 25%, 
+          rgba(244, 63, 94, 0.2) 50%, 
+          rgba(249, 115, 22, 0.2) 75%, 
+          rgba(255,255,255,0.05) 100%);
+        background-size: 400% 400%;
+        animation: hologram-flow 6s linear infinite;
+        border: 2px solid rgba(249, 115, 22, 0.3) !important;
+        position: relative;
+      }
+
+      @keyframes hologram-flow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      .scanning-light::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        animation: scan 3s infinite;
+      }
+
+      @keyframes scan {
+        0% { left: -100%; }
+        100% { left: 100%; }
+      }
+
+      .shake-heavy {
+        animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) infinite;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        25% { transform: translate3d(-4px, 0, 0); }
+        75% { transform: translate3d(4px, 0, 0); }
+      }
+
+      .victory-pulse {
+        animation: victory-pulse 2s infinite;
+      }
+
+      @keyframes victory-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+        70% { box-shadow: 0 0 0 30px rgba(249, 115, 22, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+      }
+
+      .golden-toad-glow {
+        filter: drop-shadow(0 0 20px #fbbf24) drop-shadow(0 0 40px #f59e0b);
+        animation: toad-float 3s ease-in-out infinite;
+      }
+
+      @keyframes toad-float {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-20px) scale(1.1); }
+      }
+
+      .level-up-overlay {
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, rgba(0,0,0,0.95) 100%);
+      }
+
+      .text-glow-gold {
+        text-shadow: 0 0 10px #fbbf24, 0 0 20px #f59e0b;
+      }
+    </style>
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  <body>
+    <div class="mesh-bg"></div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

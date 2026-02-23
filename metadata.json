@@ -1,0 +1,8 @@
+{
+  "name": "Nexus Study Pro",
+  "description": "Hệ điều hành quản lý học tập toàn diện: Tổ đội cùng tiến, Sự kiện Campus, Điểm rèn luyện và Game Cóc Vàng trí tuệ.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
